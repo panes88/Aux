@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#06020a">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>rzffx aimbot v3</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            user-select: none;
+        }
+
+        body {
+            background-color: #06020a;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            color: #ffffff;
+            padding: 15px;
+        }
+
+        /* ================= TELA DE LOGIN ================= */
+        #login-screen {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            max-width: 380px;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .login-box {
+            width: 100%;
+            background-color: #0d0514;
+            border: 2px solid #a855f7;
+            border-radius: 22px;
+            padding: 35px 25px;
+            box-shadow: 0 0 15px #a855f7, 0 0 35px rgba(168, 85, 247, 0.5), inset 0 0 15px rgba(168, 85, 247, 0.2);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .login-title {
+            font-size: 24px;
+            font-weight: 800;
+            color: #c084fc;
+            text-shadow: 0 0 10px #c084fc, 0 0 20px #a855f7;
+            letter-spacing: 1px;
+        }
+
+        .login-icon {
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            border: 2px solid #a855f7;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 15px #a855f7, inset 0 0 10px #a855f7;
+            color: #d8b4fe;
+        }
+
+        .login-input {
+            width: 100%;
+            padding: 14px 16px;
+            border-radius: 12px;
+            border: 1.5px solid #7e22ce;
+            background-color: rgba(30, 10, 45, 0.6);
+            color: #ffffff;
+            font-size: 15px;
+            text-align: center;
+            letter-spacing: 2px;
+            outline: none;
+            transition: 0.2s;
+            box-shadow: inset 0 0 8px rgba(168, 85, 247, 0.3);
+        }
+
+        .login-input:focus {
+            border-color: #c084fc;
+            box-shadow: 0 0 12px rgba(192, 132, 252, 0.6), inset 0 0 8px rgba(168, 85, 247, 0.4);
+        }
+
+        .login-input::placeholder {
+            color: #a855f7;
+            letter-spacing: 1px;
+            font-size: 13px;
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 15px;
+            border-radius: 12px;
+            border: 1.5px solid #d8b4fe;
+            background: linear-gradient(180deg, #9333ea 0%, #581c87 100%);
+            color: #ffffff;
+            font-size: 17px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            cursor: pointer;
+            box-shadow: 0 0 20px #a855f7, inset 0 1px 8px rgba(255, 255, 255, 0.4);
+            transition: all 0.2s ease;
+            text-transform: uppercase;
+        }
+
+        .login-btn:hover {
+            background: linear-gradient(180deg, #a855f7 0%, #7e22ce 100%);
+            box-shadow: 0 0 30px #c084fc, inset 0 1px 10px rgba(255, 255, 255, 0.6);
+            transform: translateY(-1px);
+        }
+
+        .login-btn:active {
+            transform: translateY(1px);
+        }
+
+        .login-error {
+            color: #ff4d6d;
+            font-size: 13px;
+            font-weight: 600;
+            text-shadow: 0 0 8px rgba(255, 77, 109, 0.8);
+            min-height: 18px;
+            text-align: center;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-8px); }
+            40%, 80% { transform: translateX(8px); }
+        }
+
+        .shake {
+            animation: shake 0.4s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        /* ================= PAINEL PRINCIPAL ================= */
+        #panel-screen {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+            max-width: 420px;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .title {
+            font-size: 27px;
+            font-weight: 700;
+            color: #c084fc;
+            text-shadow: 0 0 10px #c084fc, 0 0 20px #a855f7, 0 0 35px #9333ea;
+            margin-bottom: 22px;
+            letter-spacing: 1px;
+            text-align: center;
+        }
+
+        .panel {
+            width: 100%;
+            aspect-ratio: 0.94 / 1.13;
+            background-color: #0d0514;
+            border: 2px solid #a855f7;
+            border-radius: 26px;
+            box-shadow: 0 0 15px #a855f7, 0 0 35px rgba(168, 85, 247, 0.5), inset 0 0 15px rgba(168, 85, 247, 0.2);
+            display: flex;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .sidebar {
+            width: 23.5%;
+            border-right: 1.5px solid #a855f7;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 28px 8px;
+            gap: 40px;
+            background-color: rgba(15, 5, 24, 0.6);
+            flex-shrink: 0;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: #d8b4fe;
+            width: 82%;
+            height: 92px;
+            border-radius: 16px;
+            padding: 8px;
+        }
+
+        .nav-item.active {
+            background: linear-gradient(145deg, #9333ea, #6b21a8);
+            border: 1.5px solid #d8b4fe;
+            box-shadow: 0 0 15px #a855f7, inset 0 0 10px rgba(255, 255, 255, 0.2);
+            color: #ffffff;
+        }
+
+        .nav-item svg {
+            width: 30px;
+            height: 30px;
+            stroke: currentColor;
+        }
+
+        .nav-item span {
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .content {
+            flex: 1;
+            padding: 20px 18px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 12px;
+            min-width: 0; /* Evita estouro no flex */
+        }
+
+        .tabs-content {
+            display: none;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 12px;
+            width: 100%;
+            height: 100%;
+        }
+
+        .tabs-content.active {
+            display: flex;
+        }
+
+        /* Grade 2x2 corrigida para não cortar texto */
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            width: 100%;
+        }
+
+        .option-box {
+            border: 1.5px solid #7e22ce;
+            background-color: rgba(30, 10, 45, 0.5);
+            border-radius: 13px;
+            padding: 10px 8px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 0 8px rgba(168, 85, 247, 0.25);
+            min-height: 56px;
+            min-width: 0; /* Importante para o texto caber dentro do grid */
+            overflow: hidden;
+        }
+
+        .option-box:hover {
+            border-color: #c084fc;
+            box-shadow: 0 0 12px rgba(192, 132, 252, 0.5);
+        }
+
+        .option-box.checked {
+            border-color: #d8b4fe;
+            background-color: rgba(147, 51, 234, 0.25);
+            box-shadow: 0 0 15px rgba(168, 85, 247, 0.6);
+        }
+
+        .circle-check {
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            border: 2px solid #a855f7;
+            box-shadow: 0 0 8px #a855f7, inset 0 0 5px #a855f7;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            transition: 0.2s;
+        }
+
+        .option-box.checked .circle-check {
+            background-color: #a855f7;
+            box-shadow: 0 0 12px #d8b4fe, inset 0 0 5px #ffffff;
+        }
+
+        .option-label {
+            font-size: 10.5px;
+            color: #e9d5ff;
+            line-height: 1.15;
+            text-shadow: 0 0 5px rgba(168, 85, 247, 0.5);
+            word-break: break-word;
+            white-space: normal; /* Permite quebrar em 2 linhas se precisar, sem sumir */
+        }
+
+        .slider-box {
+            border: 1.5px solid #7e22ce;
+            background-color: rgba(30, 10, 45, 0.5);
+            border-radius: 13px;
+            padding: 14px 18px 18px 18px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 16px;
+            box-shadow: 0 0 10px rgba(168, 85, 247, 0.25);
+        }
+
+        .fov-text {
+            font-size: 16px;
+            font-weight: 600;
+            color: #d8b4fe;
+            text-shadow: 0 0 8px #a855f7;
+        }
+
+        .slider-wrapper {
+            width: 100%;
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        input[type="range"] {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 100%;
+            height: 7px;
+            background: linear-gradient(90deg, #a855f7 0%, #6b21a8 50%, #3b0764 100%);
+            border-radius: 10px;
+            outline: none;
+            box-shadow: 0 0 10px rgba(168, 85, 247, 0.6);
+        }
+
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: radial-gradient(circle, #ffffff 20%, #d8b4fe 70%, #9333ea 100%);
+            border: 2px solid #ffffff;
+            box-shadow: 0 0 15px #d8b4fe, 0 0 25px #a855f7;
+            cursor: pointer;
+            transition: transform 0.1s;
+        }
+
+        input[type="range"]::-webkit-slider-thumb:hover {
+            transform: scale(1.1);
+        }
+
+        .select-box {
+            border: 1.5px solid #7e22ce;
+            background-color: rgba(30, 10, 45, 0.5);
+            border-radius: 13px;
+            padding: 14px 18px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 0 10px rgba(168, 85, 247, 0.25);
+        }
+
+        .select-label {
+            font-size: 16px;
+            font-weight: 600;
+            color: #e9d5ff;
+            text-shadow: 0 0 6px rgba(168, 85, 247, 0.5);
+        }
+
+        .target-select {
+            background-color: #1a0826;
+            color: #d8b4fe;
+            border: 1.5px solid #a855f7;
+            border-radius: 10px;
+            padding: 6px 10px;
+            font-size: 14px;
+            font-weight: 600;
+            outline: none;
+            cursor: pointer;
+            box-shadow: 0 0 8px rgba(168, 85, 247, 0.4);
+        }
+
+        .inject-btn {
+            width: 100%;
+            padding: 15px;
+            border-radius: 13px;
+            border: 1.5px solid #d8b4fe;
+            background: linear-gradient(180deg, #9333ea 0%, #581c87 100%);
+            color: #ffffff;
+            font-size: 17px;
+            font-weight: 800;
+            letter-spacing: 3px;
+            cursor: pointer;
+            box-shadow: 0 0 20px #a855f7, inset 0 1px 8px rgba(255, 255, 255, 0.4);
+            transition: all 0.2s ease;
+            text-transform: uppercase;
+            margin-top: 2px;
+        }
+
+        .inject-btn:hover {
+            background: linear-gradient(180deg, #a855f7 0%, #7e22ce 100%);
+            box-shadow: 0 0 30px #c084fc, inset 0 1px 10px rgba(255, 255, 255, 0.6);
+            transform: translateY(-1px);
+        }
+
+        .inject-btn:active {
+            transform: translateY(1px);
+        }
+
+        /* Aba Info */
+        .info-card {
+            border: 1.5px solid #7e22ce;
+            background-color: rgba(30, 10, 45, 0.5);
+            border-radius: 13px;
+            padding: 14px 16px;
+            box-shadow: 0 0 10px rgba(168, 85, 247, 0.25);
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .info-card-title {
+            font-size: 11px;
+            letter-spacing: 1px;
+            color: #c084fc;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+
+        .info-card-value {
+            font-size: 17px;
+            font-weight: 700;
+            color: #ffffff;
+            text-shadow: 0 0 8px rgba(168, 85, 247, 0.6);
+        }
+
+        .tip-box {
+            border: 1.5px solid #7e22ce;
+            border-left: 4px solid #c084fc;
+            background-color: rgba(30, 10, 45, 0.5);
+            border-radius: 13px;
+            padding: 14px 16px;
+            box-shadow: 0 0 10px rgba(168, 85, 247, 0.25);
+            font-size: 13px;
+            color: #e9d5ff;
+            line-height: 1.4;
+        }
+
+        .status-badge {
+            margin-top: 3px;
+            padding: 7px 10px;
+            border-radius: 10px;
+            background: rgba(147, 51, 234, 0.3);
+            border: 1px solid #a855f7;
+            font-size: 11.5px;
+            color: #ffffff;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        .logout-btn {
+            background: transparent;
+            border: 1.5px solid #ff4d6d;
+            color: #ff4d6d;
+            border-radius: 10px;
+            padding: 9px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            letter-spacing: 1px;
+            transition: 0.2s;
+            margin-top: 3px;
+        }
+
+        .logout-btn:hover {
+            background: rgba(255, 77, 109, 0.15);
+            box-shadow: 0 0 12px rgba(255, 77, 109, 0.5);
+        }
+    </style>
+</head>
+<body>
+
+<!-- ================= TELA DE LOGIN ================= -->
+<div id="login-screen">
+    <div class="login-box" id="loginBox">
+        <div class="login-title">rzffx aimbot</div>
+        <div class="login-icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+            </svg>
+        </div>
+        <input type="text" id="passwordInput" class="login-input" placeholder="Digite sua chave de acesso">
+        <button class="login-btn" onclick="validateLogin()">ENTRAR</button>
+        <div class="login-error" id="loginError"></div>
+    </div>
+</div>
+
+<!-- ================= PAINEL PRINCIPAL ================= -->
+<div id="panel-screen">
+    <h1 class="title">rzffx aimbot</h1>
+
+    <div class="panel">
+        <!-- Barra Lateral -->
+        <div class="sidebar">
+            <div class="nav-item active" data-tab="aimbt">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="8"></circle>
+                    <line x1="12" y1="2" x2="12" y2="6"></line>
+                    <line x1="12" y1="18" x2="12" y2="22"></line>
+                    <line x1="2" y1="12" x2="6" y2="12"></line>
+                    <line x1="18" y1="12" x2="22" y2="12"></line>
+                    <circle cx="12" cy="12" r="1.5" fill="currentColor"></circle>
+                </svg>
+                <span>aimbt</span>
+            </div>
+
+            <div class="nav-item" data-tab="info">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="9"></circle>
+                    <line x1="12" y1="16" x2="12" y2="12"></line>
+                    <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                </svg>
+                <span>Info</span>
+            </div>
+        </div>
+
+        <!-- Conteúdo Principal -->
+        <div class="content">
+            <!-- Aba Aimbot -->
+            <div class="tabs-content active" id="tab-aimbt">
+                <div class="options-grid">
+                    <div class="option-box" onclick="toggleOption(this)">
+                        <div class="circle-check"></div>
+                        <span class="option-label">aimbot</span>
+                    </div>
+
+                    <div class="option-box" onclick="toggleOption(this)">
+                        <div class="circle-check"></div>
+                        <span class="option-label">Melhorar precisão</span>
+                    </div>
+
+                    <div class="option-box" onclick="toggleOption(this)">
+                        <div class="circle-check"></div>
+                        <span class="option-label">Tirar tremedeira</span>
+                    </div>
+
+                    <div class="option-box" onclick="toggleOption(this)">
+                        <div class="circle-check"></div>
+                        <span class="option-label">aim lock</span>
+                    </div>
+                </div>
+
+                <!-- Slider FOV 0 a 10 -->
+                <div class="slider-box">
+                    <div class="fov-text">fov: [ <span id="fovValue">0</span> ]</div>
+                    <div class="slider-wrapper">
+                        <input type="range" id="fovSlider" min="0" max="10" step="1" value="0" oninput="updateFov(this.value)">
+                    </div>
+                </div>
+
+                <!-- Seleção de Rota / Alvo -->
+                <div class="select-box">
+                    <span class="select-label">Alvo:</span>
+                    <select class="target-select" id="targetSelect">
+                        <option value="cabeca">Cabeça</option>
+                        <option value="pescoco" selected>Pescoço</option>
+                        <option value="peito">Peito</option>
+                    </select>
+                </div>
+
+                <!-- Botão Injetar -->
+                <button class="inject-btn" onclick="injectScript()">INJETAR</button>
+
+                <!-- Link oculto para deep link do Free Fire -->
+                <a id="ffDeepLink" href="freefire://" style="display: none;">abrir ff</a>
+            </div>
+
+            <!-- Aba Info -->
+            <div class="tabs-content" id="tab-info">
+                <div class="info-card">
+                    <span class="info-card-title">CRIADO POR:</span>
+                    <span class="info-card-value">rzffx</span>
+                </div>
+
+                <div class="info-card">
+                    <span class="info-card-title">CRÉDITOS A:</span>
+                    <span class="info-card-value">rzffx</span>
+                </div>
+
+                <div class="info-card">
+                    <span class="info-card-title">MODELO DO TELEFONE:</span>
+                    <span class="info-card-value" id="deviceModel">Detectando...</span>
+                </div>
+
+                <div class="tip-box">
+                    Dica: Ative no lobby e entre no treinamento para um melhor resultado.
+                </div>
+
+                <div class="status-badge" id="statusBadge">Status: Aguardando injeção...</div>
+
+                <button class="logout-btn" onclick="logout()">SAIR / TROCAR CHAVE</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    const VALID_KEY = "RZFFX-7K9Q2-X4M8P-29ZT";
+
+    // Variáveis globais para as novas funções
+    let isShakeEnabled = false;
+    let isPrecisionEnabled = false;
+    let fovLevel = 0;
+
+    function validateLogin() {
+        const input = document.getElementById('passwordInput');
+        const errorEl = document.getElementById('loginError');
+        const loginBox = document.getElementById('loginBox');
+        const typed = input.value.trim();
+
+        if (typed === VALID_KEY) {
+            errorEl.innerText = "";
+            document.getElementById('login-screen').style.display = "none";
+            document.getElementById('panel-screen').style.display = "flex";
+        } else {
+            errorEl.innerText = "Chave inválida! Verifique e tente novamente.";
+            loginBox.classList.remove('shake');
+            void loginBox.offsetWidth;
+            loginBox.classList.add('shake');
+        }
+    }
+
+    document.getElementById('passwordInput').addEventListener('keypress', function(e) {
+        if (e.key === 'Enter') validateLogin();
+    });
+
+    function logout() {
+        document.getElementById('panel-screen').style.display = "none";
+        document.getElementById('login-screen').style.display = "flex";
+        document.getElementById('passwordInput').value = "";
+        document.getElementById('loginError').innerText = "";
+    }
+
+    function toggleOption(element) {
+        element.classList.toggle('checked');
+        
+        // Atualiza estado das opções
+        const label = element.querySelector('.option-label').innerText.toLowerCase();
+        
+        if (label.includes("tirar tremedeira")) {
+            isShakeEnabled = element.classList.contains('checked');
+        } else if (label.includes("precisão")) {
+            isPrecisionEnabled = element.classList.contains('checked');
+        }
+    }
+
+    function updateFov(value) {
+        document.getElementById('fovValue').innerText = value;
+        fovLevel = parseInt(value);
+    }
+
+    function injectScript() {
+        const btn = document.querySelector('.inject-btn');
+        const originalText = btn.innerText;
+        const target = document.getElementById('targetSelect').value;
+        const fov = document.getElementById('fovValue').innerText;
+
+        btn.innerText = "INJETANDO...";
+        btn.style.pointerEvents = "none";
+
+        setTimeout(() => {
+            btn.innerText = "INJETADO ✓";
+            
+            // Status atualizado com as novas configurações
+            let statusMsg = `Status: Ativo (FOV ${fov} | Alvo: ${target})`;
+            if (isShakeEnabled) statusMsg += " | Stabilizer ON";
+            if (isPrecisionEnabled) statusMsg += " | Precision ON";
+            
+            document.getElementById('statusBadge').innerText = statusMsg;
+
+            const deepLink = document.getElementById('ffDeepLink');
+            deepLink.click();
+
+            setTimeout(() => {
+                btn.innerText = originalText;
+                btn.style.pointerEvents = "auto";
+            }, 1500);
+        }, 800);
+    }
+
+    const navItems = document.querySelectorAll('nav-item');
+    const tabs = document.querySelectorAll('tabs-content');
+
+    navItems.forEach(item => {
+        item.addEventListener('click', () => {
+            navItems.forEach(nav => nav.classList.remove('active'));
+            tabs.forEach(tab => tab.classList.remove('active'));
+
+            item.classList.add('active');
+            const targetTab = item.getAttribute('data-tab');
+            document.getElementById('tab-' + targetTab).classList.add('active');
+        });
+    });
+
+    function detectDevice() {
+        const ua = navigator.userAgent || navigator.vendor || window.opera;
+        const deviceModelEl = document.getElementById('deviceModel');
+
+        if (/iPad|iPhone|iPod/.test(ua) && !window.MSStream) {
+            deviceModelEl.innerText = "iPhone — iOS";
+        } else if (/android/i.test(ua)) {
+            deviceModelEl.innerText = "Android — Sistema";
+        } else {
+            deviceModelEl.innerText = "iPhone — iOS";
+        }
+    }
+
+    detectDevice();
+</script>
+
+
+  <script>
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("service-worker.js")
+        .then(() => console.log("Service Worker registrado com sucesso!"))
+        .catch((error) => console.error("Erro ao registrar Service Worker:", error));
+    }
+  </script>
+</body>
+</html>
